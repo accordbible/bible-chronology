@@ -37,6 +37,15 @@ Both files share the same 10-field entry schema:
 | `confidence` | `str` | Reliability rating: `'High'`, `'Medium'`, `'Low'`, or `'Debated'`. |
 | `analysis` | `str` | Deduction rationale, scholarly consensus vs. disagreement, and MT/LXX differences where relevant. |
 
+## Releases
+
+The latest release ([`v1.0.0`](https://github.com/accordbible/bible-chronology/releases/tag/v1.0.0)) provides both datasets as standalone downloadable Python modules:
+
+- [`bible_events_HB_and_LXX.py`](https://github.com/accordbible/bible-chronology/releases/download/v1.0.0/bible_events_HB_and_LXX.py)
+- [`bible_events_NT.py`](https://github.com/accordbible/bible-chronology/releases/download/v1.0.0/bible_events_NT.py)
+
+See the [Releases page](https://github.com/accordbible/bible-chronology/releases) for version history and release notes.
+
 ## Usage
 
 ```python
