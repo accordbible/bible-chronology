@@ -1,2 +1,61 @@
 # bible-chronology
-Bible chronology dataset, built for the making of ABT study notes
+
+Bible chronology datasets built for the making of **ABT study notes**.
+
+These datasets are compiled from **years of personal notes** and were **recently organized and structured with AI model assistance** into a consistent, machine-readable format. Rather than claiming false precision where scholars disagree, each entry pairs a primary date or range with alternative views, anchor evidence, a confidence rating, and concise analytical notes.
+
+## Datasets
+
+| File | Entries | Coverage | Scopes |
+| --- | ---: | --- | --- |
+| [`bible_events_HB_and_LXX.py`](bible_events_HB_and_LXX.py) | 83 | Primeval narrative to 4 BCE (Hebrew Bible & Septuagint) | `Both` (71), `LXX` (12) |
+| [`bible_events_NT.py`](bible_events_NT.py) | 55 | c. 6–4 BCE to c. 65–95 CE (New Testament & early church) | `NT` (55) |
+
+Each file is a standalone Python module exporting a `bible_events` list of dictionaries.
+
+### Eras Covered
+
+- **Hebrew Bible & Septuagint (`bible_events_HB_and_LXX.py`)**: Primeval Narrative, Patriarchs, Exodus & Conquest, Judges, United Monarchy, Divided Monarchy, Exile, Persian Period, Second Temple & Hellenistic, Hasmonean, Roman / Herodian.
+- **New Testament (`bible_events_NT.py`)**: Gospels & Herodian Context, Paul’s Early Life, Roman Imperial Anchor, Ministry of Jesus, Early Church in Jerusalem, Paul’s Conversion & Early Years, Paul’s Missionary Journeys, Paul’s Letters & Council, Paul’s Imprisonments, Early Church & Roman Conflict, Paul’s Final Ministry, Late NT Writings.
+
+> **Note on NT framework:** The New Testament dataset preserves a South-Galatian Pauline chronology while documenting mainstream alternatives and external Roman/Jewish anchors in `alt_dates` and `analysis`.
+
+## Schema
+
+Both files share the same 10-field entry schema:
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `year` | `str` | Display-ready primary scholarly date or range (BCE/CE). |
+| `year_sort` | `int \| None` | Integer sort key (negative for BCE, positive for CE). |
+| `era` | `str` | Broad historical period label. |
+| `scope` | `str` | Dataset filter tag: `'OT'`, `'LXX'`, `'Both'`, or `'NT'`. |
+| `event` | `str` | Descriptive event title. |
+| `reference` | `str` | Scripture and ancient-source citations (e.g., Josephus). |
+| `alt_dates` | `str` | Mainstream alternative date(s), or an empty string. |
+| `anchor_evidence` | `str` | External archaeological, astronomical, epigraphic, or literary anchor/method. |
+| `confidence` | `str` | Reliability rating: `'High'`, `'Medium'`, `'Low'`, or `'Debated'`. |
+| `analysis` | `str` | Deduction rationale, scholarly consensus vs. disagreement, and MT/LXX differences where relevant. |
+
+## Usage
+
+```python
+from bible_events_HB_and_LXX import bible_events as hb_lxx_events
+from bible_events_NT import bible_events as nt_events
+
+all_events = sorted(hb_lxx_events + nt_events, key=lambda e: e["year_sort"])
+
+# Filter to Septuagint-specific entries
+lxx_only = [e for e in hb_lxx_events if e["scope"] == "LXX"]
+
+# Filter to high-confidence anchored events
+anchored = [e for e in all_events if e["confidence"] == "High"]
+```
+
+## Disclaimer & Contributions
+
+Because the original personal notes were recently reorganized and harmonized with AI assistance, please verify specific dates and citations against the referenced primary and secondary sources for academic work. Corrections, additional anchors, and suggestions are welcome via issues or pull requests.
+
+## License
+
+<a href="https://github.com/accordbible/bible-chronology">Accord Bible Chronology</a> © 2026 by <a href="https://github.com/accordbible">AccordBible</a> is licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International</a><img src="https://mirrors.creativecommons.org/presskit/icons/cc.svg" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;"><img src="https://mirrors.creativecommons.org/presskit/icons/by.svg" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;"><img src="https://mirrors.creativecommons.org/presskit/icons/nc.svg" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;"><img src="https://mirrors.creativecommons.org/presskit/icons/sa.svg" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;">
