@@ -11,7 +11,17 @@ These datasets are compiled from **years of personal notes** and were **recently
 | [`bible_events_HB_and_LXX.py`](bible_events_HB_and_LXX.py) | 83 | Primeval narrative to 4 BCE (Hebrew Bible & Septuagint) | `Both` (71), `LXX` (12) |
 | [`bible_events_NT.py`](bible_events_NT.py) | 55 | c. 6–4 BCE to c. 65–95 CE (New Testament & early church) | `NT` (55) |
 
-Each file is a standalone Python module exporting a `bible_events` list of dictionaries.
+Each file is a standalone Python module exporting a `bible_events` list of dictionaries. Traditional Chinese (`*_zh_Hant.py`) and Simplified Chinese (`*_zh_Hans.py`, converted via `opencc -c t2s`) copies are also included.
+
+## Book-by-Book Timelines & Images
+
+The [`book-by-book-timelines/`](book-by-book-timelines/README.md) directory contains detailed chronological timelines (Markdown) and high-resolution infographic images (PNG) for all **66 canonical books** across three languages:
+
+- **English:** [`English/`](book-by-book-timelines/English/) · [`English/images/`](book-by-book-timelines/English/images/)
+- **Traditional Chinese (繁體中文):** [`TraditionalChinese/`](book-by-book-timelines/TraditionalChinese/) · [`TraditionalChinese/images/`](book-by-book-timelines/TraditionalChinese/images/)
+- **Simplified Chinese (简体中文):** [`SimplifiedChinese/`](book-by-book-timelines/SimplifiedChinese/) · [`SimplifiedChinese/images/`](book-by-book-timelines/SimplifiedChinese/images/)
+
+> **AI-generated content notice:** The book-by-book timelines (66 books × 3 languages) and their rendered PNG infographic images were **generated with AI models**, aligned with the repository's `bible_events_*.py` datasets. Simplified Chinese versions were converted from Traditional Chinese using `opencc -c t2s`.
 
 ### Eras Covered
 
@@ -63,8 +73,8 @@ anchored = [e for e in all_events if e["confidence"] == "High"]
 
 ## Disclaimer & Contributions
 
-Because the original personal notes were recently reorganized and harmonized with AI assistance, please verify specific dates and citations against the referenced primary and secondary sources for academic work. Corrections, additional anchors, and suggestions are welcome via issues or pull requests.
+Because the original personal notes were recently reorganized and harmonized with AI assistance—and the book-by-book timelines and infographic images were generated with AI models—please verify specific dates, references, and citations against primary and secondary sources for academic work. Corrections, additional anchors, and suggestions are welcome via issues or pull requests.
 
 ## License
 
-<a href="https://github.com/accordbible/bible-chronology">Accord Bible Chronology</a> © 2026 by <a href="https://github.com/accordbible">AccordBible</a> is licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International</a><img src="https://mirrors.creativecommons.org/presskit/icons/cc.svg" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;"><img src="https://mirrors.creativecommons.org/presskit/icons/by.svg" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;"><img src="https://mirrors.creativecommons.org/presskit/icons/nc.svg" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;"><img src="https://mirrors.creativecommons.org/presskit/icons/sa.svg" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;">
+<a href="https://github.com/accordbible/bible-chronology">AccordBible Chronology & Timelines</a> © 2026 by <a href="https://github.com/accordbible">AccordBible</a> is licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International</a><img src="https://mirrors.creativecommons.org/presskit/icons/cc.svg" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;"><img src="https://mirrors.creativecommons.org/presskit/icons/by.svg" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;"><img src="https://mirrors.creativecommons.org/presskit/icons/nc.svg" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;"><img src="https://mirrors.creativecommons.org/presskit/icons/sa.svg" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;">
